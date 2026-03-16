@@ -5,7 +5,7 @@
  * @module contextIcon
  */
 import * as React from 'react';
-import { Spinner } from '@patternfly/react-core';
+import { Icon, Spinner } from '@patternfly/react-core';
 import {
   AnsibleTowerIcon,
   CheckCircleIcon,
@@ -29,10 +29,10 @@ import {
   UserIcon
 } from '@patternfly/react-icons';
 import {
-  global_Color_dark_100 as gray,
-  global_success_color_100 as green,
-  global_warning_color_100 as yellow,
-  global_danger_color_100 as red
+  t_color_gray_60 as gray,
+  t_color_green_50 as green,
+  t_color_yellow_40 as yellow,
+  t_color_red_50 as red
 } from '@patternfly/react-tokens';
 
 /**
@@ -99,7 +99,7 @@ const ContextIcon: React.FC<{
     case ContextIconVariant.download:
       return <DownloadIcon {...props} />;
     case ContextIconVariant.failed:
-      return <ExclamationCircleIcon {...{ ...{ color: red.value }, ...props }} />;
+      return <Icon status="danger"><ExclamationCircleIcon {...props} /></Icon>;
     case ContextIconVariant.idCard:
       return <IdCardIcon {...{ ...{ color: gray.value }, ...props }} />;
     case ContextIconVariant.info:
@@ -113,7 +113,7 @@ const ContextIcon: React.FC<{
     case ContextIconVariant.acs:
       return <CloudSecurityIcon {...props} />;
     case ContextIconVariant.warning:
-      return <ExclamationTriangleIcon {...{ ...{ color: yellow.value }, ...props }} />;
+      return <Icon status="warning"><ExclamationTriangleIcon {...props} /></Icon>;
     case ContextIconVariant.pencil:
       return <PencilAltIcon {...props} />;
     case ContextIconVariant.pending:
@@ -125,11 +125,11 @@ const ContextIcon: React.FC<{
     case ContextIconVariant.sources:
       return <CrosshairsIcon {...props} />;
     case ContextIconVariant.success:
-      return <CheckCircleIcon {...{ ...{ color: green.value }, ...props }} />;
+      return <Icon status="success"><CheckCircleIcon {...props} /></Icon>;
     case ContextIconVariant.trash:
       return <TrashIcon {...props} />;
     case ContextIconVariant.unreachable:
-      return <DisconnectedIcon {...{ ...{ color: red.value }, ...props }} />;
+      return <Icon status="danger"><DisconnectedIcon {...props} /></Icon>;
     case ContextIconVariant.user:
       return <UserIcon {...props} />;
     case ContextIconVariant.vcenter:
