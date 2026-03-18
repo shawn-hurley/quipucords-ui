@@ -11,10 +11,10 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   Brand,
-  Button,
   Masthead,
   MastheadBrand,
   MastheadContent,
+  MastheadLogo,
   MastheadMain,
   MastheadToggle,
   Nav,
@@ -23,9 +23,9 @@ import {
   Page,
   PageSidebar,
   PageSidebarBody,
+  PageToggleButton,
   SkipToContent
 } from '@patternfly/react-core';
-import { BarsIcon } from '@patternfly/react-icons';
 import { helpers } from '../../helpers';
 import { IAppRoute, routes } from '../../routes';
 import { AppToolbar } from './viewLayoutToolbar';
@@ -46,21 +46,22 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 
   const Header = (
     <Masthead>
-      <MastheadToggle>
-        <Button
-          variant="plain"
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          aria-label="Global navigation"
-          ouiaId="global-navigation"
-        >
-          <BarsIcon />
-        </Button>
-      </MastheadToggle>
       <MastheadMain>
+        <MastheadToggle>
+          <PageToggleButton
+            variant="plain"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            aria-label="Global navigation"
+            ouiaId="global-navigation"
+            isHamburgerButton
+          />
+        </MastheadToggle>
         <MastheadBrand>
-          <Brand alt={t('view.alt-logo', { name: uiName })} heights={{ default: '36px' }}>
-            <source srcSet={titleImg} />
-          </Brand>
+          <MastheadLogo>
+            <Brand alt={t('view.alt-logo', { name: uiName })} heights={{ default: '36px' }}>
+              <source srcSet={titleImg} />
+            </Brand>
+          </MastheadLogo>
         </MastheadBrand>
       </MastheadMain>
       <MastheadContent>
@@ -79,7 +80,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
 
   // FixMe: PF spelling bug in attr "forwardScrollAriaLabel"
   const Navigation = (
-    <Nav id="nav-primary-simple" theme="dark">
+    <Nav id="nav-primary-simple">
       <NavList id="nav-list-simple" forwardScrollAriaLabel="Scroll forward">
         {routes.map((route, idx) => route.label && renderNavItem(route, idx))}
       </NavList>
@@ -87,7 +88,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   );
 
   const Sidebar = (
-    <PageSidebar theme="dark">
+    <PageSidebar>
       <PageSidebarBody>{Navigation}</PageSidebarBody>
     </PageSidebar>
   );
@@ -110,7 +111,7 @@ const AppLayout: React.FC<AppLayoutProps> = ({
   );
 
   return (
-    <Page mainContainerId={pageId} header={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
+    <Page mainContainerId={pageId} masthead={Header} sidebar={sidebarOpen && Sidebar} skipToContent={PageSkipToContent}>
       {children}
     </Page>
   );

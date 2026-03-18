@@ -59,7 +59,7 @@ const SimpleDropdown: React.FC<SimpleDropdownProps> = ({
           isDisabled={!dropdownItems || dropdownItems.length === 0}
           data-ouia-component-id={menuToggleOuiaId}
         >
-          {label}
+          {label || ' '}
         </MenuToggle>
       )}
     >
